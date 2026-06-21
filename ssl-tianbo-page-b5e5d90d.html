@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>天博体育 · 站点简介</title>
+    <style>
+        /* ── 全局设定 ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f0f5f3;
+            color: #1a2e2b;
+            line-height: 1.65;
+            padding: 1.5rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ── 网格卡片容器 ── */
+        .page-grid {
+            max-width: 840px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin: 0 auto;
+        }
+
+        /* ── 卡片通用 ── */
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem 1.75rem;
+            box-shadow: 0 4px 12px rgba(0, 60, 50, 0.06), 0 1px 3px rgba(0, 40, 35, 0.04);
+            transition: box-shadow 0.2s ease, transform 0.15s ease;
+            border: 1px solid rgba(60, 140, 120, 0.12);
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 20px rgba(30, 100, 85, 0.10);
+            transform: translateY(-1px);
+        }
+
+        /* ── 英雄区 ── */
+        .hero-card {
+            background: linear-gradient(145deg, #d9efe9 0%, #c7e3db 100%);
+            border-color: #b1cdc2;
+            padding: 2.5rem 2rem;
+            text-align: left;
+        }
+
+        .hero-card h1 {
+            font-size: 2.1rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #09423b;
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+        }
+
+        .hero-card .sub {
+            font-size: 1.1rem;
+            color: #1f5a51;
+            font-weight: 400;
+            border-left: 4px solid #38a188;
+            padding-left: 1rem;
+        }
+
+        /* ── 正文排版 ── */
+        .body-text p {
+            margin-bottom: 1.25rem;
+        }
+
+        .body-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .body-text a {
+            color: #0b6b5a;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1.5px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .body-text a:hover {
+            border-bottom-color: #2b9b85;
+            color: #064e42;
+        }
+
+        /* ── 引用/提示块 ── */
+        .inset-note {
+            background: #e6f3ef;
+            border-left: 6px solid #3aa58d;
+            padding: 1.25rem 1.5rem;
+            border-radius: 16px;
+            margin: 1.5rem 0 1.75rem;
+            color: #1a403a;
+            font-size: 0.98rem;
+        }
+
+        .inset-note strong {
+            color: #09423b;
+        }
+
+        /* ── 特点卡片（内嵌网格） ── */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .feature-item {
+            background: #f6fbf9;
+            border-radius: 18px;
+            padding: 1.1rem 1.2rem;
+            border: 1px solid #cfe3dc;
+            font-size: 0.95rem;
+        }
+
+        .feature-item .label {
+            font-weight: 600;
+            color: #186353;
+            display: block;
+            margin-bottom: 0.2rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+        }
+
+        /* ── FAQ 摘要 ── */
+        .faq-item {
+            border-bottom: 1px solid #d4e6df;
+            padding: 1rem 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 600;
+            color: #0f5548;
+            display: flex;
+            align-items: baseline;
+            gap: 0.4rem;
+        }
+
+        .faq-q::before {
+            content: "▹";
+            color: #3aa58d;
+            font-size: 1.1rem;
+        }
+
+        .faq-a {
+            margin-top: 0.4rem;
+            padding-left: 1.5rem;
+            color: #2d4d45;
+            font-size: 0.95rem;
+        }
+
+        /* ── 访问句 / 页脚 ── */
+        .visit-line {
+            padding: 1.2rem 1.75rem;
+            background: #ffffff;
+            border-radius: 40px;
+            text-align: center;
+            font-size: 1.05rem;
+            border: 1px solid #b7d5cb;
+            margin-top: 0.5rem;
+        }
+
+        .visit-line a {
+            color: #0b6b5a;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1.5px dotted #3aa58d;
+        }
+
+        .visit-line a:hover {
+            border-bottom-style: solid;
+            color: #064e42;
+        }
+
+        .footer-meta {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #5d7d74;
+            margin-top: 1.8rem;
+            border-top: 1px solid #d4e4dd;
+            padding-top: 1.5rem;
+        }
+
+        /* ── 响应式 ── */
+        @media (max-width: 600px) {
+            body {
+                padding: 0.8rem 0.6rem;
+            }
+            .card {
+                padding: 1.6rem 1.2rem;
+                border-radius: 20px;
+            }
+            .hero-card {
+                padding: 2rem 1.2rem;
+            }
+            .hero-card h1 {
+                font-size: 1.7rem;
+            }
+            .hero-card .sub {
+                font-size: 1rem;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+            .feature-item {
+                padding: 0.9rem 1rem;
+            }
+            .faq-a {
+                padding-left: 0.8rem;
+            }
+            .inset-note {
+                padding: 1rem 1.1rem;
+            }
+            .visit-line {
+                padding: 1rem 1.2rem;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (min-width: 601px) and (max-width: 900px) {
+            .card {
+                padding: 1.8rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-grid">
+
+    <!-- ── 英雄卡片 ── -->
+    <div class="card hero-card">
+        <h1>天博体育 · 站点介绍</h1>
+        <div class="sub">一份关于平台背景、可信说明与内容方向的温和记录</div>
+    </div>
+
+    <!-- ── 正文：从介绍与可信角度 ── -->
+    <div class="card body-text">
+        <p>
+            <a href="https://ssl-tianbo.com">天博体育</a> 是一个以体育资讯与运动内容聚合为主的站点，
+            为日常关注赛事动态、训练方法及运动生活的人提供信息参考。其页面结构简洁，内容定位偏向
+            体育文化普及与爱好者交流，不渲染过度竞争，也不引导非理性参与。
+        </p>
+        <p>
+            从可信说明的角度来看，天博体育的界面逻辑清晰，信息分类有章可循，没有出现模糊的承诺性表述。
+            在当下信息庞杂的网络环境中，一个能保持内容边界、不夸大功能的站点，往往更值得花时间留意。
+            这也是我们整理这篇介绍的原因——为潜在访客提供一份平实的观察。
+        </p>
+
+        <!-- 引用提示块 -->
+        <div class="inset-note">
+            <strong>💡 一点提示：</strong> 任何站点都只是信息渠道之一。建议结合多方来源交叉了解，
+            同时留意自己的浏览习惯与时间分配。保持开放，也保持判断。
+        </div>
+
+        <p>
+            从场景上说，无论是想了解某项运动的基本规则，还是寻找训练计划参考，
+            或是单纯浏览赛事简报，天博体育都能提供一个稳定的阅读起点。
+            它的页面不堆砌弹窗，也不会频繁打断阅读节奏，这对长期使用者来说是一种隐性的友好。
+        </p>
+    </div>
+
+    <!-- ── 特点速览（卡片内嵌网格） ── -->
+    <div class="card">
+        <h3 style="font-weight: 600; color: #09423b; margin-bottom: 0.8rem; font-size: 1.2rem;">· 站点特点</h3>
+        <div class="feature-grid">
+            <div class="feature-item">
+                <span class="label">内容风格</span>
+                叙述克制，偏重知识和信息梳理，避免情绪化标题。
+            </div>
+            <div class="feature-item">
+                <span class="label">结构安排</span>
+                栏目分类清晰，层级不多，适合快速浏览和回溯。
+            </div>
+            <div class="feature-item">
+                <span class="label">视觉感受</span>
+                配色柔和，留白适度，长时间阅读也不易疲劳。
+            </div>
+            <div class="feature-item">
+                <span class="label">访问体验</span>
+                移动端适配自然，加载速度在常规网络下表现良好。
+            </div>
+        </div>
+    </div>
+
+    <!-- ── FAQ 摘要 ── -->
+    <div class="card">
+        <h3 style="font-weight: 600; color: #09423b; margin-bottom: 0.4rem; font-size: 1.2rem;">· 常见疑问摘要</h3>
+        <div style="margin-top: 0.2rem;">
+            <div class="faq-item">
+                <div class="faq-q">天博体育主要面向什么人群？</div>
+                <div class="faq-a">面向一般体育爱好者、运动入门者以及习惯通过网页获取简明体育信息的人，不限定特定水平或年龄。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">站点内容更新频率如何？</div>
+                <div class="faq-a">保持常规更新节奏，重点关注主流赛事和运动知识类文章，具体更新周期依内容类型有所区别。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">是否需要注册或下载额外应用？</div>
+                <div class="faq-a">不需要。站内信息直接通过浏览器阅读即可，无需注册或安装软件，降低使用门槛。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── 访问句 ── -->
+    <div class="visit-line">
+        如果您对体育资讯和运动文化有兴趣，不妨花一点时间了解 <a href="https://ssl-tianbo.com">天博体育</a>，从日常阅读中获取灵感。
+    </div>
+
+    <!-- ── 页脚 ── -->
+    <div class="footer-meta">
+        简洁博客式介绍 · 基于实际观察撰写 · 内容仅供参考
+    </div>
+
+</div>
+
+</body>
+</html>
