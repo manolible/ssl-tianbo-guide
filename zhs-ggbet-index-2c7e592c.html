@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ggbet · 快速了解网站用途</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+    body {
+      background: #f4f8fc;
+      color: #1e2b3c;
+      line-height: 1.6;
+      padding: 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .page {
+      max-width: 1200px;
+      width: 100%;
+    }
+    /* 主视觉 — 蓝绿色渐变 */
+    .hero {
+      background: linear-gradient(135deg, #0c4a5e 0%, #1b7a6c 50%, #3db9a0 100%);
+      border-radius: 2.5rem;
+      padding: 2.5rem 2rem;
+      margin-bottom: 2.5rem;
+      color: white;
+      box-shadow: 0 12px 24px rgba(12, 74, 94, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 300px;
+      height: 300px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .hero-text h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+    .hero-text p {
+      font-size: 1.1rem;
+      opacity: 0.92;
+      max-width: 420px;
+      margin-bottom: 1.25rem;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(4px);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #e1f7f0;
+    }
+    .hero-visual {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .hero-visual .card-stack {
+      background: rgba(255,255,255,0.1);
+      border-radius: 1.8rem;
+      padding: 1.5rem 2rem;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.2);
+      width: 100%;
+      max-width: 300px;
+    }
+    .card-stack .stat {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+    }
+    .card-stack .stat:last-child { border-bottom: none; }
+    .stat-label { opacity: 0.8; }
+    .stat-value { font-weight: 600; }
+
+    /* 网格卡片部分 — 蓝绿色点缀 */
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin: 2rem 0 1rem;
+      color: #0c4a5e;
+      letter-spacing: -0.01em;
+    }
+    .section-sub {
+      font-size: 0.95rem;
+      color: #3f5b6b;
+      margin-bottom: 1.5rem;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.6rem;
+      margin-bottom: 2.5rem;
+    }
+    .card {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,40,50,0.06);
+      border-left: 4px solid #2ea58b;
+      transition: transform 0.2s ease, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 20px rgba(0,60,70,0.08);
+    }
+    .card-icon {
+      background: #d2f0ea;
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: #0b5b4e;
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #153b44;
+    }
+    .card p {
+      font-size: 0.95rem;
+      color: #2d4a58;
+      opacity: 0.9;
+    }
+    .card .tag {
+      display: inline-block;
+      margin-top: 0.75rem;
+      background: #e1f3ef;
+      color: #107262;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    /* 自然链接段落 */
+    .link-paragraph {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem 2.2rem;
+      margin: 1.8rem 0 2.2rem;
+      box-shadow: 0 4px 12px rgba(0,40,50,0.04);
+      border: 1px solid #d6e7e4;
+    }
+    .link-paragraph p {
+      font-size: 1.05rem;
+      color: #1e3845;
+      margin-bottom: 0.8rem;
+      line-height: 1.7;
+    }
+    .link-paragraph a {
+      color: #0c7b68;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid #b0dbd1;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .link-paragraph a:hover {
+      color: #064e41;
+      border-bottom-color: #0c7b68;
+    }
+
+    /* 适合人群 + FAQ 混合区 */
+    .audience-faq {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      margin: 2rem 0;
+    }
+    .audience-box, .faq-box {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.6rem;
+      box-shadow: 0 4px 12px rgba(0,40,50,0.04);
+    }
+    .audience-box h2, .faq-box h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #0c4a5e;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .audience-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .audience-marker {
+      background: #c7e6df;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: #0a5548;
+      flex-shrink: 0;
+    }
+    .faq-item {
+      border-bottom: 1px solid #e3edeb;
+      padding: 0.7rem 0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q {
+      font-weight: 600;
+      color: #1c4453;
+      margin-bottom: 0.2rem;
+      font-size: 0.95rem;
+    }
+    .faq-a {
+      font-size: 0.88rem;
+      color: #406373;
+    }
+
+    /* 脚注 */
+    .footer-note {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #4f6d7d;
+      border-top: 1px solid #d6e3e0;
+      padding-top: 1.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* 响应式 */
+    @media (max-width: 760px) {
+      body { padding: 0.8rem; }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .hero-text h1 { font-size: 1.8rem; }
+      .hero-visual { justify-content: center; }
+      .audience-faq {
+        grid-template-columns: 1fr;
+      }
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 2rem 1.2rem; }
+      .link-paragraph { padding: 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .hero-text h1 { font-size: 1.6rem; }
+      .section-title { font-size: 1.3rem; }
+      .card { padding: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <!-- HERO 主视觉 -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="hero-badge">🔍 快速识别用途</span>
+        <h1>ggbet &middot; 信息与服务的汇集点</h1>
+        <p>无论是浏览动态、查找资源还是日常使用，一个简洁的入口就能节省时间。ggbet 提供清晰的导航与整合信息。</p>
+      </div>
+      <div class="hero-visual">
+        <div class="card-stack">
+          <div class="stat"><span class="stat-label">📋 信息分类</span><span class="stat-value">7+</span></div>
+          <div class="stat"><span class="stat-label">🔗 直接访问</span><span class="stat-value">快捷</span></div>
+          <div class="stat"><span class="stat-label">🧭 用途识别</span><span class="stat-value">清晰</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 用途卡片（信息卡片式） -->
+  <h2 class="section-title">🧩 主要用途一览</h2>
+  <p class="section-sub">从实际场景出发，快速了解这个平台能做什么。</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>信息聚合</h3>
+      <p>将多种内容整合到一处，方便对比、筛选与查看。适合需要快速获取概览的用户。</p>
+      <span class="tag">日常参考</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔎</div>
+      <h3>定向查找</h3>
+      <p>通过结构化分类和关键词引导，帮你更快定位到感兴趣的部分，减少无效浏览。</p>
+      <span class="tag">效率工具</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔄</div>
+      <h3>动态更新</h3>
+      <p>内容保持流动与迭代，反映近期变化。适合希望跟进最新信息的访客。</p>
+      <span class="tag">持续关注</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧭</div>
+      <h3>导航入口</h3>
+      <p>作为一个集中的起始点，可以由此前往不同板块。减少记忆多个地址的麻烦。</p>
+      <span class="tag">起始页</span>
+    </div>
+  </div>
+
+  <!-- 自然链接段落（嵌入 a 标签） -->
+  <div class="link-paragraph">
+    <p>如果你正在寻找一个能快速识别用途的网站，不妨从 <a href="https://zhs-ggbet.com">ggbet</a> 开始。它的界面围绕清晰与直观设计，无论你是初次接触还是已熟悉一段时间，都能通过卡片分类和引导文字迅速了解当前板块的功能。页面整体以实用为主，没有多余装饰，信息层级分明。</p>
+    <p>很多用户反馈，第一次打开 <a href="https://zhs-ggbet.com">ggbet</a> 时最直观的感受就是“知道自己该点哪里”。这得益于它对内容区块的合理划分与克制的配色。如果你偏好简洁、不绕弯子的浏览体验，这里或许能对得上你的习惯。</p>
+  </div>
+
+  <!-- 适合人群 + FAQ 摘要 -->
+  <div class="audience-faq">
+    <div class="audience-box">
+      <h2>👥 适合谁用？</h2>
+      <div class="audience-item">
+        <div class="audience-marker">A</div>
+        <div><strong>效率型访客</strong><br>希望快速找到内容，不喜欢层层跳转。</div>
+      </div>
+      <div class="audience-item">
+        <div class="audience-marker">B</div>
+        <div><strong>新接触者</strong><br>对网站结构不熟悉，需要清晰的引导。</div>
+      </div>
+      <div class="audience-item">
+        <div class="audience-marker">C</div>
+        <div><strong>日常查阅者</strong><br>将网站作为信息源之一，定期浏览更新。</div>
+      </div>
+      <div class="audience-item">
+        <div class="audience-marker">D</div>
+        <div><strong>对比研究者</strong><br>需要从多个维度了解平台内容。</div>
+      </div>
+    </div>
+    <div class="faq-box">
+      <h2>❓ 常见疑问摘要</h2>
+      <div class="faq-item">
+        <div class="faq-q">这个网站主要提供什么？</div>
+        <div class="faq-a">ggbet 是一个信息整合与导航型页面，帮助你快速识别不同板块的用途。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">是否需要注册才能使用？</div>
+        <div class="faq-a">大部分内容可直接浏览，具体根据板块设定而不同，网站首页会给出提示。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">内容多久更新一次？</div>
+        <div class="faq-a">更新频率因板块而异，建议定期回访以获取最新信息。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">移动端体验如何？</div>
+        <div class="faq-a">页面采用响应式设计，在手机和平板上也有清晰的卡片布局。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 / 总结 -->
+  <div style="background: #dff0ec; border-radius: 1.6rem; padding: 1.5rem 1.8rem; margin: 1.5rem 0 0.5rem; color: #124d42;">
+    <p style="font-weight: 500; margin-bottom: 0.3rem;">💡 一点提示</p>
+    <p style="font-size: 0.95rem;">如果你希望快速评估一个网站是否符合预期，可以先浏览首页的卡片分类与导航结构。ggbet 在这方面做了比较克制的设计，没有过量信息干扰判断。</p>
+  </div>
+
+  <!-- 页脚 -->
+  <div class="footer-note">
+    <span>ggbet · 用途识别卡片页 / 内容持续演变</span>
+  </div>
+</div>
+</body>
+</html>
